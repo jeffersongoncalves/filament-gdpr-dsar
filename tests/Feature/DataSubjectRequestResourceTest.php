@@ -60,7 +60,7 @@ it('verifies the requester and links the data subject', function () {
 
     Livewire::test(ViewDataSubjectRequest::class, ['record' => $request->getKey()])
         ->assertActionHidden('fulfil')
-        ->callAction('verify', ['subject_type' => TestUser::class, 'subject_id' => $this->subject->getKey()])
+        ->callAction('verify', ['subject_type' => TestUser::class, 'subject_id' => (string) $this->subject->getKey()])
         ->assertHasNoActionErrors();
 
     $request->refresh();
@@ -73,7 +73,7 @@ it('does not verify against an unknown record', function () {
     $request = GdprDsar::open(RequestType::Access);
 
     Livewire::test(ViewDataSubjectRequest::class, ['record' => $request->getKey()])
-        ->callAction('verify', ['subject_type' => TestUser::class, 'subject_id' => 999]);
+        ->callAction('verify', ['subject_type' => TestUser::class, 'subject_id' => '999']);
 
     expect($request->fresh()->isVerified())->toBeFalse();
 });
