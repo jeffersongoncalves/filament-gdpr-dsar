@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 3.1.1 - 2026-12-01
+
+### Fixed
+
+- Filament's `TextInput` now validates `string`: the slug generated from the name is a plain string (`Str::slug()` instead of a `Stringable`), and the verify action prefills `subject_id` as a string. Editing records / verifying requests no longer fails validation.
+
 ## 3.1.0 - 2026-11-17
 
 19 languages: Arabic, Azerbaijani, Brazilian Portuguese, Chinese (Simplified), Dutch, English, French, German, Hindi, Italian, Japanese, Persian, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian and Uzbek. GDPR-specific texts (articles, lawful bases, transfer mechanisms, deadlines) are translated with each language's official GDPR terms.
